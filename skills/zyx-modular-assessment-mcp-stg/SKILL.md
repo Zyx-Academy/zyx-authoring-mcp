@@ -6,7 +6,7 @@ description: Membuat atau memperbarui kuis, tryout, soal tunggal dan pembahasan 
 # Kuis, Tryout, dan Pembahasan Modular via MCP
 
 <!-- BEGIN:environment-connection -->
-Gunakan koneksi MCP `zyx-stg` untuk environment `staging` di endpoint `https://staging.zyxacademy.com/api/mcp/authoring` (`pluginVersion: "0.8.1"`, `bootstrapProtocol: 1`). Jangan gunakan koneksi Zyx dari environment lain. Verifikasi identitas koneksi sebelum memulai run atau melakukan staging.
+Gunakan koneksi MCP `zyx-stg` untuk environment `staging` di endpoint `https://app-staging.zyxacademy.com/api/mcp/authoring` (`pluginVersion: "0.8.4"`, `bootstrapProtocol: 1`). Jangan gunakan koneksi Zyx dari environment lain. Verifikasi identitas koneksi sebelum memulai run atau melakukan staging.
 
 Panggil nama tool dari `tools/list`. Nama bertitik di skill ini merujuk ke operasi; nama panggilan biasanya mengganti titik dengan `_`, seperti `admin_environment`. Pengecualian: `authoring.get_solution_collection_review_context` memakai `authoring_solution_review_context`. Pertahankan nama bertitik pada argumen `operation` serta identitas konfirmasi dan receipt.
 
@@ -56,6 +56,8 @@ Susun `blocks` sesuai kebutuhan soal; tidak ada komponen yang wajib dipakai jika
 - `interactive_visual`: visual & simulasi interaktif (`kind`: `canvas`, `document`, `chart`, `flowchart`, `vibration`, `kinematics`, `statics`, `thermo`).
 
 `id` pada tiap blok dan langkah bersifat opsional; server membuat ID deterministik otomatis bila dikosongkan.
+
+Untuk review materi, gunakan [cakupan visual dan review hasil render](../zyx-product-bundle-mcp-stg/SKILL.md#cakupan-visual-dan-review-hasil-render). Petakan langkah penting per soal dan letakkan visual penalaran di `explanationUi` tepat di langkah terkait; visual prompt dan visual pembahasan punya fungsi berbeda. Render kandidat yang sama dalam reader pembahasan sebenarnya dan cek HP/desktop serta keadaan alternatif sebelum menyatakan pekerjaan visual lolos.
 
 ## Patch Modular Per Soal
 
